@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "skills": {
+    "2d-pixel-perfect": {
+      "source": "unity-technologies/skills",
+      "sourceType": "github",
+      "skillPath": "skills/2d-pixel-perfect/SKILL.md",
+      "computedHash": "cfa21f7a5c027212d8c65d569247d79717b6686ce7bb267ea3de56aa523842fa"
+    },
+    "build-live-game": {
+      "source": "unity-technologies/skills",
+      "sourceType": "github",
+      "skillPath": "skills/build-live-game/SKILL.md",
+      "computedHash": "acea88e88b3e582241e66da6365bd5f6aab4a315fd26b54d79d2a274a67a522e"
+    },
+    "levelplay-unity-integration": {
+      "source": "unity-technologies/skills",
+      "sourceType": "github",
+      "skillPath": "skills/levelplay-unity-integration/SKILL.md",
+      "computedHash": "761fb7e95b5d85ba860c4f94c4a5848e06e3df94b2cc650da4e85ab8c8a32db4"
+    },
+    "new-unity-project": {
+      "source": "unity-technologies/skills",
+      "sourceType": "github",
+      "skillPath": "skills/new-unity-project/SKILL.md",
+      "computedHash": "ffcb3e579dc16610a528385bb2bec61610f2df49ac993d588262997e3c13dab5"
+    },
+    "ui": {
+      "source": "unity-technologies/skills",
+      "sourceType": "github",
+      "skillPath": "skills/ui/SKILL.md",
+      "computedHash": "928988d966ce770b4bc497c142b6157bcea0a209af2afc99fdcbb2a2352e0d68"
+    },
+    "unity-cli": {
+      "source": "unity-technologies/skills",
+      "sourceType": "github",
+      "skillPath": "skills/unity-cli/SKILL.md",
+      "computedHash": "3dc226a7f8fdb938126606c6f7ed4c97a1eee541e9f0ae1a38e8d7918f37964e"
+    },
+    "unity-csharp-scripting": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/unity/unity-csharp-scripting/SKILL.md",
+      "computedHash": "e19b9570ebdcbfda9d7e21a86040504701bda3781161786227df784cfbed028a"
+    },
+    "unity-ecs-patterns": {
+      "source": "wshobson/agents",
+      "sourceType": "github",
+      "skillPath": "plugins/game-development/skills/unity-ecs-patterns/SKILL.md",
+      "computedHash": "e54a4f529fada156d3d82e42dcfc76674913eea9fb0bb292ca0323f8866c6ce9"
+    },
+    "unity-package-management": {
+      "source": "unity-technologies/skills",
+      "sourceType": "github",
+      "skillPath": "skills/unity-package-management/SKILL.md",
+      "computedHash": "e3f2864bae52f446664469bba04484c04fc142d3b0e2290a4d360f46db808fcb"
+    },
+    "unity-scriptableobjects": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/unity/unity-scriptableobjects/SKILL.md",
+      "computedHash": "cf79c275f5d37c7d9c2a57baafcfea881f8ca373bfe87931b912ab1877402107"
+    },
+    "urp-postprocessing": {
+      "source": "unity-technologies/skills",
+      "sourceType": "github",
+      "skillPath": "skills/urp-postprocessing/SKILL.md",
+      "computedHash": "0dee1610b841f63ff8872c19c08ce74bd0a1fffa7322fb8d3fccb57106bae1ba"
+    }
+  }
+}
