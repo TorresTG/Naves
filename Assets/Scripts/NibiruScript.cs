@@ -1,78 +1,72 @@
 using UnityEngine;
 using System.Collections.Generic;
-using UnityEngine.Animations;
 
 public class NibiruScript : MonoBehaviour
 {
-
     Vector2 nibiru_velocity;
-
     public List<Sprite> sprites;
     int hits;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     SoundScript soundscript;
+
     void Start()
     {
-        soundscript = GameObject.FindGameObjectWithTag("soundmanager").GetComponent<SoundScript>();
+        soundscript = FindFirstObjectByType<SoundScript>();
 
         float escala = Random.Range(0.2f, 0.4f);
         transform.localScale = new Vector2(escala, escala);
 
-        float velocidad = Random.Range(0.009f, 0.13f);
+        float velocidad = Random.Range(1f, 5f); // Use units per second
 
-        nibiru_velocity.y = -velocidad;
+        // Bidirectional movement based on spawn position (arriba o abajo)
+        if (transform.position.y > 0)
+        {
+            nibiru_velocity.y = -velocidad;
+        }
+        else
+        {
+            nibiru_velocity.y = velocidad;
+        }
         hits = 0;
-
     }
 
-    // Update is called once per frame
     void Update()
     {
-        transform.Rotate(Vector3.forward);
-
+        transform.Rotate(0, 0, 50f * Time.deltaTime);
     }
 
     void OnCollisionEnter2D(Collision2D collision)
     {
-
-        if (collision.gameObject.tag == "bullet")
+        if (collision.gameObject.CompareTag("bullet"))
         {
-
             hits++;
-            soundscript.PlayAudioExplosion();
+            if (soundscript != null) soundscript.PlayAudioExplosion();
+            Destroy(collision.gameObject); // Destruir la bala
             
             if (hits == 1)
             {
                 GetComponent<SpriteRenderer>().sprite = sprites[1];
             }
-            if (hits == 2)
+            else if (hits == 2)
             {
-                GetComponent<SpriteRenderer>().sprite = sprites[1];
+                GetComponent<SpriteRenderer>().sprite = sprites[2]; // Corregido el bug (antes era sprites[1])
             }
-            if (hits == 3)
+            else if (hits >= 3) // Destruir al 3er disparo (Punto 9)
             {
-                GetComponent<SpriteRenderer>().sprite = sprites[3];
-            }
-            if (hits == 4)
-            {
-                GameManager.score++;
-                int max = PlayerPrefs.GetInt("max");
+                GameManager.score += 1;
+                int max = PlayerPrefs.GetInt("max", 0);
                 if(GameManager.score > max)
                 {
                     PlayerPrefs.SetInt("max", GameManager.score);
                 }
                 Destroy(gameObject);
             }
-
-
-
-            Destroy(collision.gameObject);
         }
     }
 
     void FixedUpdate()
     {
-        GetComponent<Rigidbody2D>().position += nibiru_velocity;
+        // Movimiento por físicas de manera consistente
+        GetComponent<Rigidbody2D>().position += nibiru_velocity * Time.fixedDeltaTime;
     }
 
     void OnBecameInvisible()

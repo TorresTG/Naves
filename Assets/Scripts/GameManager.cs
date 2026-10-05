@@ -1,52 +1,105 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
- 
+using TMPro; // For UI text
 
 public class GameManager : MonoBehaviour
 {
-
     public static int score;
-    public GameObject asteroid;
+    public GameObject asteroid; // Nibiru prefab
+    public GameObject enemy;    // Enemy prefab
     public GameObject powerup;
 
-    float next_time_spawn;
+    public GameObject canvasGameOver;
+    public TextMeshProUGUI textGameOver; // Drag the Text (TMP) here
 
-    float next_time_spanw_powerup;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private float next_time_spawn;
+    private float next_time_spawn_enemy;
+    private float next_time_spanw_powerup;
+    
+    private bool isGameOver = false;
+
     void Start()
     {
+        next_time_spawn = Time.time + 2f;
+        next_time_spawn_enemy = Time.time + 4f;
+        next_time_spanw_powerup = Time.time + 10f;
         
-        next_time_spawn = Time.time;
         score = 0;
+        isGameOver = false;
+        Time.timeScale = 1;
 
-        next_time_spanw_powerup = Time.time;
         if(!PlayerPrefs.HasKey("max"))
         {
-            PlayerPrefs.SetInt("max",0);
+            PlayerPrefs.SetInt("max", 0);
         }
 
+        if (canvasGameOver != null)
+        {
+            canvasGameOver.SetActive(false);
+        }
     }
 
-    // Update is called once per frame
     void Update()
     {
+        if (isGameOver) return;
 
+        // Victoria al llegar a 200 puntos (Punto 9)
+        if (score >= 200)
+        {
+            MostrarVictoria();
+            return;
+        }
+
+        // Spawn PowerUp
         if (Time.time > next_time_spanw_powerup)
         {
-            Instantiate(powerup, new Vector2(Random.Range(7,-7), Random.Range(4,-4)), Quaternion.identity);
-            next_time_spanw_powerup += Random.Range(3, 7);
+            Instantiate(powerup, new Vector2(Random.Range(-6f, 6f), Random.Range(-3.5f, 3.5f)), Quaternion.identity);
+            next_time_spanw_powerup += Random.Range(12f, 18f); // Balanceado
         }
-        if(Time.time > next_time_spawn)
+
+        // Spawn Asteroid (Punto 6: Arriba y Abajo)
+        if (Time.time > next_time_spawn)
         {
-            Instantiate(asteroid, new Vector2(Random.Range(-7,7),5), 
-            Quaternion.identity);
-            
-            next_time_spawn= next_time_spawn+Random.Range(0.1f,2);
+            float spawnY = Random.value > 0.5f ? 5.5f : -5.5f;
+            Instantiate(asteroid, new Vector2(Random.Range(-7f, 7f), spawnY), Quaternion.identity);
+            next_time_spawn = Time.time + Random.Range(1.5f, 3f);
+        }
+
+        // Spawn Enemy (Punto 6: Arriba y Abajo)
+        if (Time.time > next_time_spawn_enemy)
+        {
+            float spawnY = Random.value > 0.5f ? 5.5f : -5.5f;
+            Instantiate(enemy, new Vector2(Random.Range(-7f, 7f), spawnY), Quaternion.identity);
+            next_time_spawn_enemy = Time.time + Random.Range(4f, 6f);
+        }
+    }
+
+    public void MostrarGameOver()
+    {
+        if (isGameOver) return;
+        isGameOver = true;
+        if (canvasGameOver != null)
+        {
+            canvasGameOver.SetActive(true);
+            if (textGameOver != null) textGameOver.text = "Game Over";
+        }
+        // Time.timeScale = 0; // Opcional, pero mejor dejar que las cosas exploten
+    }
+
+    public void MostrarVictoria()
+    {
+        if (isGameOver) return;
+        isGameOver = true;
+        if (canvasGameOver != null)
+        {
+            canvasGameOver.SetActive(true);
+            if (textGameOver != null) textGameOver.text = "¡VICTORIA!\nEVALUACIÓN SUPERADA\n(200 PTS)";
         }
     }
 
     public void BotonGameOver()
     {
+        Time.timeScale = 1;
         SceneManager.LoadScene(0);
     }
 }

@@ -163,8 +163,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2df554ccf66664f8295f839bacc35740, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  asteroid: {fileID: 1996581084716906392, guid: 227b86ff1d9694b4fbcfef28a4144645, type: 3}
+  asteroid: {fileID: 1169756732578853868, guid: 4259621aec28b45a8bbbf81dd6a112a3, type: 3}
+  enemy: {fileID: 1996581084716906392, guid: 227b86ff1d9694b4fbcfef28a4144645, type: 3}
   powerup: {fileID: 6685802735649662167, guid: 368f5a43b66cf473cbe960d45f95ec17, type: 3}
+  canvasGameOver: {fileID: 1395768588}
+  textGameOver: {fileID: 698336068}
 --- !u!1 &170419424
 GameObject:
   m_ObjectHideFlags: 0
