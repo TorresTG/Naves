@@ -13,6 +13,12 @@
       "skillPath": "skills/build-live-game/SKILL.md",
       "computedHash": "acea88e88b3e582241e66da6365bd5f6aab4a315fd26b54d79d2a274a67a522e"
     },
+    "executing-plans": {
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "skillPath": "skills/executing-plans/SKILL.md",
+      "computedHash": "5d587b5a8ed12c3d6808bce1561d9a72eab37a9b44d51d9dff99232decaae78e"
+    },
     "levelplay-unity-integration": {
       "source": "unity-technologies/skills",
       "sourceType": "github",
@@ -66,6 +72,12 @@
       "sourceType": "github",
       "skillPath": "skills/urp-postprocessing/SKILL.md",
       "computedHash": "0dee1610b841f63ff8872c19c08ce74bd0a1fffa7322fb8d3fccb57106bae1ba"
+    },
+    "writing-plans": {
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "skillPath": "skills/writing-plans/SKILL.md",
+      "computedHash": "c2647b5bf067be353a893e5a39a632cbbeb7ad81e61fa5ae227ece5490029073"
     }
   }
 }
