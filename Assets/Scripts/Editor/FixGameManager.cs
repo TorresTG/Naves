@@ -13,10 +13,12 @@ public class FixGameManager : MonoBehaviour
         {
             GameObject nibiru = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabricado/Nibiru.prefab");
             GameObject enemy = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabricado/enemy.prefab");
+            GameObject enemy2 = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabricado/enemy2.prefab");
             GameObject powerup = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabricado/PowerUp.prefab");
             
             gm.asteroid = nibiru;
             gm.enemy = enemy;
+            gm.enemy2 = enemy2;
             gm.powerup = powerup;
 
             GameObject canvasGO = GameObject.Find("CanvasGameOver");

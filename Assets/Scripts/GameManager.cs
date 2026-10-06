@@ -6,7 +6,8 @@ public class GameManager : MonoBehaviour
 {
     public static int score;
     public GameObject asteroid; // Nibiru prefab
-    public GameObject enemy;    // Enemy prefab
+    public GameObject enemy;    // Enemy 1 prefab
+    public GameObject enemy2;   // Enemy 2 prefab (nave espacial enemy2 con disparo diagonal)
     public GameObject powerup;
 
     public GameObject canvasGameOver;
@@ -65,12 +66,16 @@ public class GameManager : MonoBehaviour
             next_time_spawn = Time.time + Random.Range(1.5f, 3f);
         }
 
-        // Spawn Enemy (Punto 6: Arriba y Abajo)
+        // Spawn Enemy (Naves enemigas 1 y 2: Arriba y Abajo)
         if (Time.time > next_time_spawn_enemy)
         {
             float spawnY = Random.value > 0.5f ? 5.5f : -5.5f;
-            Instantiate(enemy, new Vector2(Random.Range(-7f, 7f), spawnY), Quaternion.identity);
-            next_time_spawn_enemy = Time.time + Random.Range(4f, 6f);
+            GameObject enemyToSpawn = (enemy2 != null && Random.value > 0.5f) ? enemy2 : enemy;
+            if (enemyToSpawn != null)
+            {
+                Instantiate(enemyToSpawn, new Vector2(Random.Range(-7f, 7f), spawnY), Quaternion.identity);
+            }
+            next_time_spawn_enemy = Time.time + Random.Range(3.5f, 5.5f);
         }
     }
 

@@ -165,6 +165,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   asteroid: {fileID: 1169756732578853868, guid: 4259621aec28b45a8bbbf81dd6a112a3, type: 3}
   enemy: {fileID: 1996581084716906392, guid: 227b86ff1d9694b4fbcfef28a4144645, type: 3}
+  enemy2: {fileID: 3141592653589793238, guid: b07bf65cfa7d46308c0d87d72208e0b3, type: 3}
   powerup: {fileID: 6685802735649662167, guid: 368f5a43b66cf473cbe960d45f95ec17, type: 3}
   canvasGameOver: {fileID: 1395768588}
   textGameOver: {fileID: 698336068}

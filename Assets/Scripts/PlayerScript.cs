@@ -152,6 +152,7 @@ public class PlayerScript : MonoBehaviour
         // 2. Colisión con obstáculos (Nave enemiga, Asteroide o Disparo enemigo)
         bool isObstacle = obj.GetComponentInParent<NibiruScript>() != null || 
                           obj.GetComponentInParent<EnemyScript>() != null || 
+                          obj.GetComponentInParent<Enemy2Script>() != null || 
                           obj.GetComponentInParent<EballScript>() != null || 
                           obj.CompareTag("eball") ||
                           obj.name.ToLower().Contains("nibiru") || 

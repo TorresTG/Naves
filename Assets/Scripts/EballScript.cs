@@ -4,15 +4,29 @@ public class EballScript : MonoBehaviour
 {
     private Vector2 velocity;
     private float dirY = -1f; // Default down
+    private bool customVelocitySet = false;
 
     public void SetDirection(float sign)
     {
         dirY = sign;
+        if (!customVelocitySet)
+        {
+            velocity = new Vector2(0f, 5f * dirY);
+        }
+    }
+
+    public void SetVelocity(Vector2 customVel)
+    {
+        velocity = customVel;
+        customVelocitySet = true;
     }
 
     void Start()
     {
-        velocity.y = 5f * dirY; // Usar unidades por segundo y direccion
+        if (!customVelocitySet)
+        {
+            velocity = new Vector2(0f, 5f * dirY);
+        }
     }
 
     void OnCollisionEnter2D(Collision2D collision)
