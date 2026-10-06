@@ -1,113 +1,215 @@
-using System;
+using System.Collections;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class PlayerScript : MonoBehaviour
 {
     public GameObject bullet;
-    public GameObject bullets; // prefab for multiple shot
+    public GameObject bullets; // prefab for multiple shot if assigned
     
     [SerializeField] private float moveSpeed = 5f;
     
     public int vidas = 5;
-    public int tipo_disparo = 1; // 1 = normal, 2 = multiple
+    public int tipo_disparo = 1; // 1 = normal, 2 = triple
 
     public SoundScript soundScript;
     
     private Rigidbody2D _rb;
+    private Collider2D _col;
+    private SpriteRenderer _sr;
     private Vector2 _moveInput;
+    private bool _invulnerable = false;
+
+    void Awake()
+    {
+        _rb = GetComponent<Rigidbody2D>();
+        _col = GetComponent<Collider2D>();
+        _sr = GetComponent<SpriteRenderer>();
+
+        if (_rb != null)
+        {
+            // Cinemático con contactos completos: detecta colisiones/triggers con todo
+            // pero no recibe empujes de físicas ni desvíos laterales al disparar
+            _rb.bodyType = RigidbodyType2D.Kinematic;
+            _rb.useFullKinematicContacts = true;
+            _rb.constraints = RigidbodyConstraints2D.FreezeRotation;
+            _rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+            _rb.linearVelocity = Vector2.zero;
+        }
+    }
 
     void Start()
     {
-        _rb = GetComponent<Rigidbody2D>();
-        // Punto 4: Inicializar centrada y mirando hacia arriba
         transform.position = Vector3.zero;
         transform.rotation = Quaternion.identity;
         
         tipo_disparo = 1;
         vidas = 5;
+        _invulnerable = false;
     }
 
     void Update()
     {
-        if (vidas <= 0) return; // No hacer nada si está muerto
+        if (vidas <= 0) return;
 
-        // Punto 4: Rotación hacia el mouse
-        Vector3 mouse_pos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-        Vector3 direccion = (mouse_pos - transform.position);
-        float angle = Mathf.Atan2(direccion.y, direccion.x) * Mathf.Rad2Deg - 90;
-        transform.rotation = Quaternion.Euler(0, 0, angle);
+        // Rotación orientada hacia el cursor del mouse
+        if (Camera.main != null)
+        {
+            Vector3 mouse_pos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            Vector3 direccion = (mouse_pos - transform.position);
+            float angle = Mathf.Atan2(direccion.y, direccion.x) * Mathf.Rad2Deg - 90f;
+            transform.rotation = Quaternion.Euler(0, 0, angle);
+        }
 
-        // Punto 4: Traslación con WASD y Flechas unificada y sin bugs
+        // Movimiento con WASD y Flechas
         float moveX = Input.GetAxisRaw("Horizontal");
         float moveY = Input.GetAxisRaw("Vertical");
         _moveInput = new Vector2(moveX, moveY).normalized;
 
-        // Punto 4 y 5: Disparo (Normal y Múltiple)
+        // Disparo normal y triple
         if (Input.GetKeyDown(KeyCode.Space) || Input.GetMouseButtonDown(0))
         {
-            soundScript.PlayAudioDisparo();
+            if (soundScript != null) soundScript.PlayAudioDisparo();
 
             if (tipo_disparo == 1)
             {
-                // Disparo normal
-                Instantiate(bullet, transform.position, transform.rotation);
+                // Disparo normal (1 bala recta)
+                DispararBala(Vector3.zero, 0f);
             }
             else if (tipo_disparo == 2)
             {
-                // Disparo múltiple
-                GameObject b = Instantiate(bullets, transform.position, transform.rotation);
-                Destroy(b, 3f);
+                // Disparo triple (3 balas en abanico al frente)
+                DispararBala(Vector3.zero, 0f);
+                DispararBala(transform.right * 0.25f, -12f);
+                DispararBala(-transform.right * 0.25f, 12f);
             }
+        }
+    }
+
+    private void DispararBala(Vector3 offsetLateral, float anguloOffset)
+    {
+        if (bullet == null) return;
+
+        // Spawnea por delante de la nave para que no colisione internamente con ella
+        Vector3 spawnPos = transform.position + (transform.up * 0.6f) + offsetLateral;
+        Quaternion spawnRot = transform.rotation * Quaternion.Euler(0, 0, anguloOffset);
+
+        GameObject b = Instantiate(bullet, spawnPos, spawnRot);
+
+        // Ignorar colisiones físicas entre la nave y su propia bala para evitar desvíos
+        Collider2D bulletCol = b.GetComponent<Collider2D>();
+        if (_col != null && bulletCol != null)
+        {
+            Physics2D.IgnoreCollision(_col, bulletCol, true);
         }
     }
 
     void FixedUpdate()
     {
-        if (vidas <= 0) return;
-        
-        // Movimiento por físicas
+        if (vidas <= 0 || _rb == null) return;
+
+        _rb.linearVelocity = Vector2.zero; // Evitar cualquier fuerza residual
         _rb.MovePosition(_rb.position + _moveInput * moveSpeed * Time.fixedDeltaTime);
     }
 
     void OnCollisionEnter2D(Collision2D collision)
     {
-        HandleCollision(collision.gameObject);
+        HandleImpact(collision.gameObject);
+    }
+
+    void OnCollisionStay2D(Collision2D collision)
+    {
+        HandleImpact(collision.gameObject);
     }
 
     void OnTriggerEnter2D(Collider2D collider)
     {
-        HandleCollision(collider.gameObject);
+        HandleImpact(collider.gameObject);
     }
 
-    private void HandleCollision(GameObject obj)
+    void OnTriggerStay2D(Collider2D collider)
     {
-        if (vidas <= 0) return;
+        HandleImpact(collider.gameObject);
+    }
 
-        // Punto 5 y 8: PowerUp disparo múltiple
-        if (obj.CompareTag("powerup"))
+    public void HandleImpact(GameObject obj)
+    {
+        if (obj == null || vidas <= 0) return;
+
+        // 1. Recolección de PowerUp (Disparo triple y desaparece el powerUp)
+        bool isPowerUp = obj.CompareTag("powerup") || 
+                         obj.GetComponentInParent<powerUpScript>() != null || 
+                         obj.name.ToLower().Contains("powerup");
+
+        if (isPowerUp)
         {
-            tipo_disparo = 2; // Activar disparo múltiple
-            Destroy(obj);
+            tipo_disparo = 2; // Activar disparo triple
+            GameObject targetToDestroy = obj.transform.root != null ? obj.transform.root.gameObject : obj;
+            Destroy(targetToDestroy);
             return;
         }
 
-        // Punto 5 y 9: Recibir daño de Asteroides, Naves Enemigas o Balas Enemigas
-        if (obj.TryGetComponent<NibiruScript>(out _) || 
-            obj.TryGetComponent<EnemyScript>(out _) || 
-            obj.TryGetComponent<EballScript>(out _))
-        {
-            vidas--;
-            tipo_disparo = 1; // Perder la mejora y volver a normal
-            Destroy(obj); // Destruir el obstáculo que nos golpeó
+        // 2. Colisión con obstáculos (Nave enemiga, Asteroide o Disparo enemigo)
+        bool isObstacle = obj.GetComponentInParent<NibiruScript>() != null || 
+                          obj.GetComponentInParent<EnemyScript>() != null || 
+                          obj.GetComponentInParent<EballScript>() != null || 
+                          obj.CompareTag("eball") ||
+                          obj.name.ToLower().Contains("nibiru") || 
+                          obj.name.ToLower().Contains("enemy") || 
+                          obj.name.ToLower().Contains("eball");
 
-            if (vidas <= 0)
+        if (isObstacle)
+        {
+            GameObject obstacleToDestroy = (obj.transform.root != null && obj.transform.root != transform) 
+                                            ? obj.transform.root.gameObject 
+                                            : obj;
+            RecibirDanio(obstacleToDestroy);
+        }
+    }
+
+    public void RecibirDanio(GameObject origenDanio)
+    {
+        if (_invulnerable || vidas <= 0) return;
+
+        vidas--;
+        tipo_disparo = 1; // Pierde el disparo triple y vuelve al normal
+
+        if (origenDanio != null && origenDanio != gameObject)
+        {
+            Destroy(origenDanio); // El objeto que colisionó con la nave se destruye
+        }
+
+        if (soundScript != null) soundScript.PlayAudioExplosion();
+
+        if (vidas <= 0)
+        {
+            var gm = Object.FindAnyObjectByType<GameManager>();
+            if (gm != null) gm.MostrarGameOver();
+            gameObject.SetActive(false);
+        }
+        else
+        {
+            StartCoroutine(InvulnerabilityRoutine());
+        }
+    }
+
+    private IEnumerator InvulnerabilityRoutine()
+    {
+        _invulnerable = true;
+        if (_sr != null)
+        {
+            for (int i = 0; i < 4; i++)
             {
-                // Morir y activar Game Over
-                var gm = FindFirstObjectByType<GameManager>();
-                if (gm != null) gm.MostrarGameOver();
-                gameObject.SetActive(false); // Ocultar al jugador
+                _sr.color = new Color(1f, 1f, 1f, 0.3f);
+                yield return new WaitForSeconds(0.1f);
+                _sr.color = new Color(1f, 1f, 1f, 1f);
+                yield return new WaitForSeconds(0.1f);
             }
         }
+        else
+        {
+            yield return new WaitForSeconds(0.8f);
+        }
+        _invulnerable = false;
     }
 }

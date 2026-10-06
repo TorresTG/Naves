@@ -13,7 +13,7 @@ public class EnemyScript : MonoBehaviour
     
     void Start()
     {
-        soundscript = FindFirstObjectByType<SoundScript>();
+        soundscript = FindAnyObjectByType<SoundScript>();
         
         // Spawn bidireccional
         if (transform.position.y > 0)
@@ -63,22 +63,41 @@ public class EnemyScript : MonoBehaviour
 
     void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("bullet"))
+        HandleImpact(collision.gameObject);
+    }
+
+    void OnTriggerEnter2D(Collider2D collider)
+    {
+        HandleImpact(collider.gameObject);
+    }
+
+    private void HandleImpact(GameObject other)
+    {
+        // 1. Impacto con balas del jugador
+        if (other.CompareTag("bullet"))
         {
             hits++;
             if (soundscript != null) soundscript.PlayAudioExplosion();
-            Destroy(collision.gameObject); // Destruir la bala
+            Destroy(other); // Destruir la bala
             
             if (hits >= 5) // Punto 9: 5 disparos para morir
             {
                 GameManager.score += 3; // Punto 9: Otorga 3 puntos
                 int max = PlayerPrefs.GetInt("max", 0);
-                if(GameManager.score > max)
+                if (GameManager.score > max)
                 {
                     PlayerPrefs.SetInt("max", GameManager.score);
                 }
                 Destroy(gameObject);
             }
+            return;
+        }
+
+        // 2. Colisión con la nave del jugador
+        PlayerScript player = other.GetComponentInParent<PlayerScript>();
+        if (player != null)
+        {
+            player.RecibirDanio(gameObject); // La nave pierde vida y la nave enemiga se destruye
         }
     }
 

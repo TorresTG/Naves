@@ -1,12 +1,14 @@
 using UnityEngine;
 using UnityEditor;
+using TMPro;
 
 public class FixGameManager : MonoBehaviour
 {
-    [MenuItem("Tools/Fix GameManager Prefabs")]
+    [MenuItem("Tools/Fix GameManager and Game Setup")]
     public static void Fix()
     {
-        GameManager gm = Object.FindFirstObjectByType<GameManager>();
+        // 1. Corregir referencias de GameManager
+        GameManager gm = Object.FindAnyObjectByType<GameManager>();
         if (gm != null)
         {
             GameObject nibiru = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabricado/Nibiru.prefab");
@@ -16,14 +18,74 @@ public class FixGameManager : MonoBehaviour
             gm.asteroid = nibiru;
             gm.enemy = enemy;
             gm.powerup = powerup;
+
+            GameObject canvasGO = GameObject.Find("CanvasGameOver");
+            if (canvasGO != null)
+            {
+                gm.canvasGameOver = canvasGO;
+                var tmp = canvasGO.GetComponentInChildren<TextMeshProUGUI>();
+                if (tmp != null) gm.textGameOver = tmp;
+            }
             
             EditorUtility.SetDirty(gm);
-            UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(gm.gameObject.scene);
-            Debug.Log("GameManager prefabs successfully fixed!");
         }
-        else
+
+        // 2. Corregir referencias y físicas del Jugador
+        PlayerScript player = Object.FindAnyObjectByType<PlayerScript>();
+        if (player != null)
         {
-            Debug.LogError("GameManager not found in scene!");
+            Rigidbody2D rb = player.GetComponent<Rigidbody2D>();
+            if (rb != null)
+            {
+                // Cinemático con contactos completos: detecta todas las colisiones sin sufrir desvíos por físicas al disparar
+                rb.bodyType = RigidbodyType2D.Kinematic;
+                rb.useFullKinematicContacts = true;
+                rb.constraints = RigidbodyConstraints2D.FreezeRotation;
+                rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+                EditorUtility.SetDirty(rb);
+            }
+
+            GameObject bullet = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabricado/bullet.prefab");
+            GameObject bullets = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabricado/Bullets.prefab");
+            if (bullet != null) player.bullet = bullet;
+            if (bullets != null) player.bullets = bullets;
+
+            EditorUtility.SetDirty(player);
         }
+
+        // 3. Corregir VidasScript (Iconos de Corazón)
+        VidasScript vidasScript = Object.FindAnyObjectByType<VidasScript>();
+        if (vidasScript != null)
+        {
+            if (player != null) vidasScript.player = player;
+
+            // Cargar el sprite imagencorazon
+            Object[] subAssets = AssetDatabase.LoadAllAssetsAtPath("Assets/IMG/imagencorazon.png");
+            foreach (var asset in subAssets)
+            {
+                if (asset is Sprite sprite)
+                {
+                    vidasScript.corazonSprite = sprite;
+                    break;
+                }
+            }
+
+            vidasScript.CrearIconosCorazon();
+            EditorUtility.SetDirty(vidasScript);
+        }
+
+        // 4. Limpiar objetos antiguos si existieran en escena
+        GameObject oldTitle = GameObject.Find("Title Vidas");
+        if (oldTitle != null) DestroyImmediate(oldTitle);
+
+        GameObject oldText = GameObject.Find("Text Vidas");
+        if (oldText != null) DestroyImmediate(oldText);
+
+        if (gm != null)
+        {
+            UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(gm.gameObject.scene);
+        }
+
+        Debug.Log("¡Todo el juego ha sido verificado y configurado con los corazones de vida correctamente!");
     }
 }

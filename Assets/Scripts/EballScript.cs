@@ -17,20 +17,29 @@ public class EballScript : MonoBehaviour
 
     void OnCollisionEnter2D(Collision2D collision)
     {
-        // Cancelacion mutua de balas
-        if (collision.gameObject.CompareTag("bullet"))
-        {
-            Destroy(collision.gameObject);
-            Destroy(gameObject);
-        }
+        HandleImpact(collision.gameObject);
     }
 
     void OnTriggerEnter2D(Collider2D collider)
     {
-        if (collider.gameObject.CompareTag("bullet"))
+        HandleImpact(collider.gameObject);
+    }
+
+    private void HandleImpact(GameObject other)
+    {
+        // 1. Cancelacion mutua con balas del jugador
+        if (other.CompareTag("bullet"))
         {
-            Destroy(collider.gameObject);
+            Destroy(other);
             Destroy(gameObject);
+            return;
+        }
+
+        // 2. Colisión con la nave del jugador
+        PlayerScript player = other.GetComponentInParent<PlayerScript>();
+        if (player != null)
+        {
+            player.RecibirDanio(gameObject); // La nave pierde vida y el disparo se destruye
         }
     }
 
