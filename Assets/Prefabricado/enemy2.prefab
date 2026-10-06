@@ -190,4 +190,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d92e6e6013a54648b5dd7191ea5a24d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy2Script
-  eball: {fileID: 6324040252830603564, guid: 9b8ae6eb398a14a08b5ad45aa3c20bec, type: 3}
+  eball: {fileID: 5182736450912345678, guid: f322e0fe5e84442ca7475e1dd1f02930, type: 3}

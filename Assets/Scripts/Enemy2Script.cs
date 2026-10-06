@@ -9,7 +9,7 @@ public class Enemy2Script : MonoBehaviour
     private int hits;
     private SoundScript soundscript;
 
-    public GameObject eball;
+    public GameObject eball; // Prefab EballLaser
 
     void Start()
     {
@@ -35,7 +35,7 @@ public class Enemy2Script : MonoBehaviour
 
     void Update()
     {
-        // Disparo de 2 balas diagonales
+        // Disparo de 2 balas láser diagonales
         if (Time.time > next_spawn_eball)
         {
             DispararBalasDiagonales();
@@ -56,21 +56,27 @@ public class Enemy2Script : MonoBehaviour
         if (eball == null) return;
 
         float dirY = Mathf.Sign(velocity.y);
-        Vector3 spawnPos = transform.position + new Vector3(0, dirY * 0.5f, 0);
+        Vector3 spawnPos = transform.position + new Vector3(0, dirY * 0.6f, 0);
 
-        // Bala 1: Diagonal hacia la izquierda
-        GameObject b1 = Instantiate(eball, spawnPos, Quaternion.identity);
+        // Vectores diagonales
+        Vector2 velDiagonalIzquierda = new Vector2(-2.8f, 4.2f * dirY);
+        Vector2 velDiagonalDerecha = new Vector2(2.8f, 4.2f * dirY);
+
+        // Calcular rotación para que el láser apunte en la dirección de vuelo
+        float anguloIzq = Mathf.Atan2(velDiagonalIzquierda.y, velDiagonalIzquierda.x) * Mathf.Rad2Deg;
+        float anguloDer = Mathf.Atan2(velDiagonalDerecha.y, velDiagonalDerecha.x) * Mathf.Rad2Deg;
+
+        // Bala 1: Diagonal hacia la izquierda con rotación orientada
+        GameObject b1 = Instantiate(eball, spawnPos, Quaternion.Euler(0, 0, anguloIzq));
         if (b1.TryGetComponent<EballScript>(out var eballScript1))
         {
-            Vector2 velDiagonalIzquierda = new Vector2(-2.8f, 4.2f * dirY);
             eballScript1.SetVelocity(velDiagonalIzquierda);
         }
 
-        // Bala 2: Diagonal hacia la derecha
-        GameObject b2 = Instantiate(eball, spawnPos, Quaternion.identity);
+        // Bala 2: Diagonal hacia la derecha con rotación orientada
+        GameObject b2 = Instantiate(eball, spawnPos, Quaternion.Euler(0, 0, anguloDer));
         if (b2.TryGetComponent<EballScript>(out var eballScript2))
         {
-            Vector2 velDiagonalDerecha = new Vector2(2.8f, 4.2f * dirY);
             eballScript2.SetVelocity(velDiagonalDerecha);
         }
     }

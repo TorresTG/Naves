@@ -15,6 +15,17 @@ public class FixGameManager : MonoBehaviour
             GameObject enemy = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabricado/enemy.prefab");
             GameObject enemy2 = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabricado/enemy2.prefab");
             GameObject powerup = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabricado/PowerUp.prefab");
+            GameObject laser = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabricado/eballLaser.prefab");
+
+            if (enemy2 != null && laser != null)
+            {
+                var e2Script = enemy2.GetComponent<Enemy2Script>();
+                if (e2Script != null)
+                {
+                    e2Script.eball = laser;
+                    EditorUtility.SetDirty(enemy2);
+                }
+            }
             
             gm.asteroid = nibiru;
             gm.enemy = enemy;
