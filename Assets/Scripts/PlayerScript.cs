@@ -90,9 +90,9 @@ public class PlayerScript : MonoBehaviour
     {
         if (bullet == null) return;
 
-        // Spawnea por delante de la nave para que no colisione internamente con ella
+        // Spawnea por delante de la nave con 90 grados de rotación para orientar la punta de la bala hacia adelante
         Vector3 spawnPos = transform.position + (transform.up * 0.6f) + offsetLateral;
-        Quaternion spawnRot = transform.rotation * Quaternion.Euler(0, 0, anguloOffset);
+        Quaternion spawnRot = transform.rotation * Quaternion.Euler(0, 0, 90f + anguloOffset);
 
         GameObject b = Instantiate(bullet, spawnPos, spawnRot);
 

@@ -8,8 +8,8 @@ public class BulletScript : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        // bullet_velocity.y = .5f;
-        GetComponent<Rigidbody2D>().linearVelocity = transform.up * 8f;
+        // La punta de la bala se orienta hacia transform.right (+X del sprite)
+        GetComponent<Rigidbody2D>().linearVelocity = transform.right * 8f;
       
     }
 
