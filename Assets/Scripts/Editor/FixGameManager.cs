@@ -16,6 +16,7 @@ public class FixGameManager : MonoBehaviour
             GameObject enemy2 = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabricado/enemy2.prefab");
             GameObject powerup = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabricado/PowerUp.prefab");
             GameObject powerupAlt = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabricado/PowerUpAlt.prefab");
+            GameObject powerupVida = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabricado/PowerUpVida.prefab");
             GameObject laser = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabricado/eballLaser.prefab");
 
             if (enemy2 != null && laser != null)
@@ -33,6 +34,7 @@ public class FixGameManager : MonoBehaviour
             gm.enemy2 = enemy2;
             gm.powerup = powerup;
             gm.powerupAlt = powerupAlt;
+            gm.powerupVida = powerupVida;
 
             GameObject canvasGO = GameObject.Find("CanvasGameOver");
             if (canvasGO != null)

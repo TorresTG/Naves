@@ -213,11 +213,27 @@ public class PlayerScript : MonoBehaviour
         HandleImpact(collider.gameObject);
     }
 
+    public void CurarVida(int cantidad = 1)
+    {
+        if (vidas <= 0) return;
+        vidas = Mathf.Min(vidas + cantidad, 5); // No puede recuperar más del máximo (5)
+    }
+
     public void HandleImpact(GameObject obj)
     {
         if (obj == null || vidas <= 0) return;
 
-        // 1. Recolección de PowerUp (Disparo múltiple o alternativo)
+        // 1. Recolección de PowerUp de Vida (Corazón Amarillo)
+        PowerUpVidaScript puv = obj.GetComponentInParent<PowerUpVidaScript>();
+        if (puv != null || obj.name.ToLower().Contains("corazonamarillo") || obj.name.ToLower().Contains("powerupvida"))
+        {
+            CurarVida(1);
+            GameObject targetToDestroy = obj.transform.root != null ? obj.transform.root.gameObject : obj;
+            Destroy(targetToDestroy);
+            return;
+        }
+
+        // 2. Recolección de PowerUp de Disparo (Disparo múltiple o alternativo)
         powerUpScript pus = obj.GetComponentInParent<powerUpScript>();
         bool isPowerUp = obj.CompareTag("powerup") || 
                          pus != null || 

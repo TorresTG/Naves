@@ -168,6 +168,7 @@ MonoBehaviour:
   enemy2: {fileID: 3141592653589793238, guid: b07bf65cfa7d46308c0d87d72208e0b3, type: 3}
   powerup: {fileID: 6685802735649662167, guid: 368f5a43b66cf473cbe960d45f95ec17, type: 3}
   powerupAlt: {fileID: 6685802735649662167, guid: a6b83a5ca08a455b88a7a6f7cf2cf5dd, type: 3}
+  powerupVida: {fileID: 4829104712039485712, guid: d02d739cd9d14391a0080d6f21b6dfb8, type: 3}
   canvasGameOver: {fileID: 1395768588}
   textGameOver: {fileID: 1067791187}
 --- !u!1 &118096837

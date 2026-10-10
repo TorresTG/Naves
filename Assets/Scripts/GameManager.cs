@@ -10,6 +10,7 @@ public class GameManager : MonoBehaviour
     public GameObject enemy2;   // Enemy 2 prefab (nave espacial enemy2 con disparo diagonal)
     public GameObject powerup;
     public GameObject powerupAlt; // Prefab con la estrella de colores invertidos (disparo alternativo)
+    public GameObject powerupVida; // Prefab con el corazón amarillo (recupera 1 punto de vida)
 
     public GameObject canvasGameOver;
     public TextMeshProUGUI textGameOver; // Drag the Text (TMP) here
@@ -17,6 +18,7 @@ public class GameManager : MonoBehaviour
     private float next_time_spawn;
     private float next_time_spawn_enemy;
     private float next_time_spanw_powerup;
+    private float next_time_spawn_powerup_vida;
     
     private bool isGameOver = false;
 
@@ -25,6 +27,7 @@ public class GameManager : MonoBehaviour
         next_time_spawn = Time.time + 2f;
         next_time_spawn_enemy = Time.time + 4f;
         next_time_spanw_powerup = Time.time + 15f; // Primer powerup un poco antes para dinamismo
+        next_time_spawn_powerup_vida = Time.time + 15f; // Aparece después de los 15 segundos
         
         score = 0;
         isGameOver = false;
@@ -34,6 +37,10 @@ public class GameManager : MonoBehaviour
         if (powerupAlt == null)
         {
             powerupAlt = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabricado/PowerUpAlt.prefab");
+        }
+        if (powerupVida == null)
+        {
+            powerupVida = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabricado/PowerUpVida.prefab");
         }
 #endif
 
@@ -68,6 +75,16 @@ public class GameManager : MonoBehaviour
                 Instantiate(powerupAElegir, new Vector2(Random.Range(-6f, 6f), Random.Range(-3.5f, 3.5f)), Quaternion.identity);
             }
             next_time_spanw_powerup = Time.time + Random.Range(18f, 30f); // Regular spawn rate
+        }
+
+        // Spawn PowerUp Vida (Corazón amarillo: cada 12 segundos tras los 15s iniciales, desaparece a los 5s)
+        if (Time.time > next_time_spawn_powerup_vida)
+        {
+            if (powerupVida != null)
+            {
+                Instantiate(powerupVida, new Vector2(Random.Range(-6f, 6f), Random.Range(-3.5f, 3.5f)), Quaternion.identity);
+            }
+            next_time_spawn_powerup_vida = Time.time + 12f;
         }
 
         // Spawn Asteroid (Punto 6: Arriba y Abajo)
