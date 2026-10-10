@@ -44,7 +44,19 @@ public class EballScript : MonoBehaviour
         // 1. Cancelacion mutua con balas del jugador
         if (other.CompareTag("bullet"))
         {
-            Destroy(other);
+            PiercingBulletScript piercing = other.GetComponent<PiercingBulletScript>();
+            if (piercing != null)
+            {
+                if (!piercing.RegistrarImpacto(gameObject))
+                {
+                    return;
+                }
+            }
+            else
+            {
+                Destroy(other);
+            }
+
             Destroy(gameObject);
             return;
         }

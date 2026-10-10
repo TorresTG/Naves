@@ -96,9 +96,21 @@ public class Enemy2Script : MonoBehaviour
         // 1. Impacto con proyectil del jugador
         if (other.CompareTag("bullet"))
         {
+            PiercingBulletScript piercing = other.GetComponent<PiercingBulletScript>();
+            if (piercing != null)
+            {
+                if (!piercing.RegistrarImpacto(gameObject))
+                {
+                    return; // Ya fue impactado por esta misma bala
+                }
+            }
+            else
+            {
+                Destroy(other);
+            }
+
             hits++;
             if (soundscript != null) soundscript.PlayAudioExplosion();
-            Destroy(other);
 
             if (hits >= 5) // 5 disparos para destruirse
             {

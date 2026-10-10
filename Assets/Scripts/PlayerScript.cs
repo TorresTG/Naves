@@ -6,11 +6,14 @@ public class PlayerScript : MonoBehaviour
 {
     public GameObject bullet;
     public GameObject bullets; // prefab for multiple shot if assigned
+    public GameObject piercingBullet; // Prefab para el disparo alternativo (bala perforante)
     
     [SerializeField] private float moveSpeed = 5f;
     
     public int vidas = 5;
-    public int tipo_disparo = 1; // 1 = normal, 2 = triple
+    public int tipo_disparo = 1; // 1 = SNG (normal), 2 = MUL (múltiple), 3 = ALT (alternativo)
+    public bool tieneDisparoMultiple = false;
+    public bool tieneDisparoAlternativo = false;
 
     public SoundScript soundScript;
     
@@ -46,6 +49,13 @@ public class PlayerScript : MonoBehaviour
         tipo_disparo = 1;
         vidas = 5;
         _invulnerable = false;
+
+#if UNITY_EDITOR
+        if (piercingBullet == null)
+        {
+            piercingBullet = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabricado/piercingBullet.prefab");
+        }
+#endif
     }
 
     void Update()
@@ -66,7 +76,13 @@ public class PlayerScript : MonoBehaviour
         float moveY = Input.GetAxisRaw("Vertical");
         _moveInput = new Vector2(moveX, moveY).normalized;
 
-        // Disparo normal y triple
+        // Cambiar tipo de disparo con la tecla R
+        if (Input.GetKeyDown(KeyCode.R))
+        {
+            CambiarTipoDisparo();
+        }
+
+        // Disparo normal, múltiple o alternativo
         if (Input.GetKeyDown(KeyCode.Space) || Input.GetMouseButtonDown(0))
         {
             if (soundScript != null) soundScript.PlayAudioDisparo();
@@ -74,27 +90,34 @@ public class PlayerScript : MonoBehaviour
             if (tipo_disparo == 1)
             {
                 // Disparo normal (1 bala recta)
-                DispararBala(Vector3.zero, 0f);
+                DispararBala(bullet, Vector3.zero, 0f);
             }
             else if (tipo_disparo == 2)
             {
-                // Disparo triple (3 balas en abanico al frente)
-                DispararBala(Vector3.zero, 0f);
-                DispararBala(transform.right * 0.25f, -12f);
-                DispararBala(-transform.right * 0.25f, 12f);
+                // Disparo múltiple (3 balas en abanico al frente)
+                DispararBala(bullet, Vector3.zero, 0f);
+                DispararBala(bullet, transform.right * 0.25f, -12f);
+                DispararBala(bullet, -transform.right * 0.25f, 12f);
+            }
+            else if (tipo_disparo == 3)
+            {
+                // Disparo alternativo (bala perforante que atraviesa hasta 4 objetivos distintos)
+                GameObject balaAUsar = piercingBullet != null ? piercingBullet : bullet;
+                DispararBala(balaAUsar, Vector3.zero, 0f);
             }
         }
     }
 
-    private void DispararBala(Vector3 offsetLateral, float anguloOffset)
+    private void DispararBala(GameObject prefabBala, Vector3 offsetLateral, float anguloOffset)
     {
-        if (bullet == null) return;
+        if (prefabBala == null) prefabBala = bullet;
+        if (prefabBala == null) return;
 
         // Spawnea por delante de la nave con 90 grados de rotación para orientar la punta de la bala hacia adelante
         Vector3 spawnPos = transform.position + (transform.up * 0.6f) + offsetLateral;
         Quaternion spawnRot = transform.rotation * Quaternion.Euler(0, 0, 90f + anguloOffset);
 
-        GameObject b = Instantiate(bullet, spawnPos, spawnRot);
+        GameObject b = Instantiate(prefabBala, spawnPos, spawnRot);
 
         // Ignorar colisiones físicas entre la nave y su propia bala para evitar desvíos
         Collider2D bulletCol = b.GetComponent<Collider2D>();
@@ -102,6 +125,30 @@ public class PlayerScript : MonoBehaviour
         {
             Physics2D.IgnoreCollision(_col, bulletCol, true);
         }
+    }
+
+    public void CambiarTipoDisparo()
+    {
+        // Alternar cíclicamente: 1 (SNG) -> 2 (MUL) -> 3 (ALT) -> 1 (SNG)
+        if (tipo_disparo == 1)
+        {
+            tipo_disparo = 2;
+        }
+        else if (tipo_disparo == 2)
+        {
+            tipo_disparo = 3;
+        }
+        else
+        {
+            tipo_disparo = 1;
+        }
+    }
+
+    public void ActivarPowerUp(int tipo)
+    {
+        tipo_disparo = tipo;
+        if (tipo == 2) tieneDisparoMultiple = true;
+        if (tipo == 3) tieneDisparoAlternativo = true;
     }
 
     void FixedUpdate()
@@ -136,14 +183,16 @@ public class PlayerScript : MonoBehaviour
     {
         if (obj == null || vidas <= 0) return;
 
-        // 1. Recolección de PowerUp (Disparo triple y desaparece el powerUp)
+        // 1. Recolección de PowerUp (Disparo múltiple o alternativo)
+        powerUpScript pus = obj.GetComponentInParent<powerUpScript>();
         bool isPowerUp = obj.CompareTag("powerup") || 
-                         obj.GetComponentInParent<powerUpScript>() != null || 
+                         pus != null || 
                          obj.name.ToLower().Contains("powerup");
 
         if (isPowerUp)
         {
-            tipo_disparo = 2; // Activar disparo triple
+            int tipo = (pus != null) ? pus.tipoPowerUp : 2;
+            ActivarPowerUp(tipo);
             GameObject targetToDestroy = obj.transform.root != null ? obj.transform.root.gameObject : obj;
             Destroy(targetToDestroy);
             return;

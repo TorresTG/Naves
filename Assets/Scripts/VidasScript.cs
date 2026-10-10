@@ -1,12 +1,16 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 public class VidasScript : MonoBehaviour
 {
     public Sprite corazonSprite;
     public PlayerScript player;
     public List<Image> corazones = new List<Image>();
+
+    [Header("Indicador Tipo Disparo")]
+    public TextMeshProUGUI textoTipoDisparo;
 
     [SerializeField] private float tamanoAncho = 26f;
     [SerializeField] private float tamanoAlto = 24f;
@@ -32,12 +36,15 @@ public class VidasScript : MonoBehaviour
             CrearIconosCorazon();
         }
 
+        CrearIndicadorDisparoSiFalta();
         ActualizarCorazones();
+        ActualizarIndicadorDisparo();
     }
 
     void Update()
     {
         ActualizarCorazones();
+        ActualizarIndicadorDisparo();
     }
 
     private void BuscarSpriteSiFalta()
@@ -58,10 +65,14 @@ public class VidasScript : MonoBehaviour
 
     public void CrearIconosCorazon()
     {
-        // Limpiar elementos hijos previos
+        // Limpiar unicamente elementos hijos de corazones para no borrar el indicador
         for (int i = transform.childCount - 1; i >= 0; i--)
         {
-            Destroy(transform.GetChild(i).gameObject);
+            Transform child = transform.GetChild(i);
+            if (child.name.StartsWith("Corazon_"))
+            {
+                Destroy(child.gameObject);
+            }
         }
         corazones.Clear();
 
@@ -88,6 +99,38 @@ public class VidasScript : MonoBehaviour
         }
     }
 
+    public void CrearIndicadorDisparoSiFalta()
+    {
+        if (textoTipoDisparo == null)
+        {
+            Transform child = transform.Find("TextoTipoDisparo");
+            if (child != null)
+            {
+                textoTipoDisparo = child.GetComponent<TextMeshProUGUI>();
+            }
+        }
+
+        if (textoTipoDisparo == null)
+        {
+            GameObject textoGO = new GameObject("TextoTipoDisparo", typeof(RectTransform), typeof(TextMeshProUGUI));
+            textoGO.transform.SetParent(transform, false);
+
+            RectTransform rt = textoGO.GetComponent<RectTransform>();
+            rt.anchorMin = new Vector2(0.5f, 0.5f);
+            rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.pivot = new Vector2(1f, 0.5f); // Alineado a la derecha, pegado a la izquierda del primer corazón
+            rt.sizeDelta = new Vector2(65f, 30f);
+            rt.anchoredPosition = new Vector2(posicionInicial.x - 14f, posicionInicial.y);
+
+            textoTipoDisparo = textoGO.GetComponent<TextMeshProUGUI>();
+            textoTipoDisparo.fontSize = 20;
+            textoTipoDisparo.fontStyle = FontStyles.Bold;
+            textoTipoDisparo.alignment = TextAlignmentOptions.Right;
+        }
+
+        ActualizarIndicadorDisparo();
+    }
+
     public void ActualizarCorazones()
     {
         if (player == null)
@@ -101,9 +144,43 @@ public class VidasScript : MonoBehaviour
         {
             if (corazones[i] != null)
             {
-                // Muestra unicamente la cantidad de corazones segun las vidas restantes
                 corazones[i].gameObject.SetActive(i < vidasActuales);
             }
+        }
+    }
+
+    public void ActualizarIndicadorDisparo()
+    {
+        if (player == null)
+        {
+            player = Object.FindAnyObjectByType<PlayerScript>();
+        }
+
+        if (textoTipoDisparo == null) return;
+
+        int tipo = (player != null) ? player.tipo_disparo : 1;
+
+        switch (tipo)
+        {
+            case 1:
+                // Disparo normal: siglas SNG en blanco
+                textoTipoDisparo.text = "SNG";
+                textoTipoDisparo.color = Color.white;
+                break;
+            case 2:
+                // Disparo múltiple: siglas MUL en rojo
+                textoTipoDisparo.text = "MUL";
+                textoTipoDisparo.color = Color.red;
+                break;
+            case 3:
+                // Disparo alternativo: siglas ALT en azul claro
+                textoTipoDisparo.text = "ALT";
+                textoTipoDisparo.color = new Color(0.2f, 0.8f, 1f, 1f); // Azul claro / celeste
+                break;
+            default:
+                textoTipoDisparo.text = "SNG";
+                textoTipoDisparo.color = Color.white;
+                break;
         }
     }
 }

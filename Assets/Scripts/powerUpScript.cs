@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class powerUpScript : MonoBehaviour
 {
+    public int tipoPowerUp = 2; // 2 = Disparo múltiple, 3 = Disparo alternativo
+
     void Start()
     {
         // El powerup dura entre 15 y 25 segundos antes de desaparecer si no es recogido
@@ -23,7 +25,7 @@ public class powerUpScript : MonoBehaviour
         PlayerScript player = obj.GetComponentInParent<PlayerScript>();
         if (player != null)
         {
-            player.tipo_disparo = 2; // Activar disparo triple
+            player.ActivarPowerUp(tipoPowerUp);
             Destroy(gameObject);     // El powerUp desaparece al ser recogido
         }
     }

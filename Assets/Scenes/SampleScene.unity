@@ -167,6 +167,7 @@ MonoBehaviour:
   enemy: {fileID: 1996581084716906392, guid: 227b86ff1d9694b4fbcfef28a4144645, type: 3}
   enemy2: {fileID: 3141592653589793238, guid: b07bf65cfa7d46308c0d87d72208e0b3, type: 3}
   powerup: {fileID: 6685802735649662167, guid: 368f5a43b66cf473cbe960d45f95ec17, type: 3}
+  powerupAlt: {fileID: 6685802735649662167, guid: a6b83a5ca08a455b88a7a6f7cf2cf5dd, type: 3}
   canvasGameOver: {fileID: 1395768588}
   textGameOver: {fileID: 1067791187}
 --- !u!1 &118096837
@@ -2380,9 +2381,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerScript
   bullet: {fileID: 8511943034663087909, guid: e6a0217bcafa1450cb3f91d51de5439a, type: 3}
   bullets: {fileID: 2507619042649105905, guid: 1bc0035a2300644d198ef945b95f1eb5, type: 3}
+  piercingBullet: {fileID: 7111943034663087909, guid: ce2bda5b1e1d47fa814c2617885c710f, type: 3}
   moveSpeed: 5
   vidas: 5
   tipo_disparo: 1
+  tieneDisparoMultiple: 0
+  tieneDisparoAlternativo: 0
   soundScript: {fileID: 890150729}
 --- !u!50 &1603734278
 Rigidbody2D:

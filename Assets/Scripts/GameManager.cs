@@ -9,6 +9,7 @@ public class GameManager : MonoBehaviour
     public GameObject enemy;    // Enemy 1 prefab
     public GameObject enemy2;   // Enemy 2 prefab (nave espacial enemy2 con disparo diagonal)
     public GameObject powerup;
+    public GameObject powerupAlt; // Prefab con la estrella de colores invertidos (disparo alternativo)
 
     public GameObject canvasGameOver;
     public TextMeshProUGUI textGameOver; // Drag the Text (TMP) here
@@ -23,11 +24,18 @@ public class GameManager : MonoBehaviour
     {
         next_time_spawn = Time.time + 2f;
         next_time_spawn_enemy = Time.time + 4f;
-        next_time_spanw_powerup = Time.time + 20f;
+        next_time_spanw_powerup = Time.time + 15f; // Primer powerup un poco antes para dinamismo
         
         score = 0;
         isGameOver = false;
         Time.timeScale = 1;
+
+#if UNITY_EDITOR
+        if (powerupAlt == null)
+        {
+            powerupAlt = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabricado/PowerUpAlt.prefab");
+        }
+#endif
 
         if(!PlayerPrefs.HasKey("max"))
         {
@@ -51,11 +59,15 @@ public class GameManager : MonoBehaviour
             return;
         }
 
-        // Spawn PowerUp
+        // Spawn PowerUp (Aleatorio entre PowerUp común y PowerUp alternativo)
         if (Time.time > next_time_spanw_powerup)
         {
-            Instantiate(powerup, new Vector2(Random.Range(-6f, 6f), Random.Range(-3.5f, 3.5f)), Quaternion.identity);
-            next_time_spanw_powerup += Random.Range(20f, 35f); // Balanceado
+            GameObject powerupAElegir = (powerupAlt != null && Random.value > 0.5f) ? powerupAlt : powerup;
+            if (powerupAElegir != null)
+            {
+                Instantiate(powerupAElegir, new Vector2(Random.Range(-6f, 6f), Random.Range(-3.5f, 3.5f)), Quaternion.identity);
+            }
+            next_time_spanw_powerup += Random.Range(18f, 30f); // Balanceado
         }
 
         // Spawn Asteroid (Punto 6: Arriba y Abajo)

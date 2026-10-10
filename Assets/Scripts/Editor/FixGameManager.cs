@@ -15,6 +15,7 @@ public class FixGameManager : MonoBehaviour
             GameObject enemy = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabricado/enemy.prefab");
             GameObject enemy2 = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabricado/enemy2.prefab");
             GameObject powerup = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabricado/PowerUp.prefab");
+            GameObject powerupAlt = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabricado/PowerUpAlt.prefab");
             GameObject laser = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabricado/eballLaser.prefab");
 
             if (enemy2 != null && laser != null)
@@ -31,6 +32,7 @@ public class FixGameManager : MonoBehaviour
             gm.enemy = enemy;
             gm.enemy2 = enemy2;
             gm.powerup = powerup;
+            gm.powerupAlt = powerupAlt;
 
             GameObject canvasGO = GameObject.Find("CanvasGameOver");
             if (canvasGO != null)
@@ -60,13 +62,15 @@ public class FixGameManager : MonoBehaviour
 
             GameObject bullet = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabricado/bullet.prefab");
             GameObject bullets = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabricado/Bullets.prefab");
+            GameObject piercingBullet = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabricado/piercingBullet.prefab");
             if (bullet != null) player.bullet = bullet;
             if (bullets != null) player.bullets = bullets;
+            if (piercingBullet != null) player.piercingBullet = piercingBullet;
 
             EditorUtility.SetDirty(player);
         }
 
-        // 3. Corregir VidasScript (Iconos de Corazón)
+        // 3. Corregir VidasScript (Iconos de Corazón e Indicador de Disparo)
         VidasScript vidasScript = Object.FindAnyObjectByType<VidasScript>();
         if (vidasScript != null)
         {
@@ -84,6 +88,7 @@ public class FixGameManager : MonoBehaviour
             }
 
             vidasScript.CrearIconosCorazon();
+            vidasScript.CrearIndicadorDisparoSiFalta();
             EditorUtility.SetDirty(vidasScript);
         }
 
