@@ -18,16 +18,16 @@ public class EnemyScript : MonoBehaviour
         // Spawn bidireccional
         if (transform.position.y > 0)
         {
-            velocity.y = -1.5f; // Bajar
+            velocity.y = -0.4f; // Bajar
         }
         else
         {
-            velocity.y = 1.5f; // Subir
+            velocity.y = 0.4f; // Subir
         }
         
         par_impar = 1;
         next_move_time = Time.time;
-        next_spawn_eball = Time.time + 3;
+        next_spawn_eball = Time.time + 1;
         hits = 0;
     }
 
@@ -43,18 +43,18 @@ public class EnemyScript : MonoBehaviour
                 eballScript.SetDirection(Mathf.Sign(velocity.y));
             }
 
-            next_spawn_eball += Random.Range(2f, 4f);
+            next_spawn_eball += Random.Range(1.2f, 1.9f);
         }
 
         if (Time.time > next_move_time)
         {
             if (par_impar % 2 == 0)
             {
-                velocity.x = 2f;
+                velocity.x = 4f;
             }
             else
             {
-                velocity.x = -2f;
+                velocity.x = -4f;
             }
             par_impar++;
             next_move_time += 1.5f;
@@ -82,7 +82,7 @@ public class EnemyScript : MonoBehaviour
             
             if (hits >= 5) // Punto 9: 5 disparos para morir
             {
-                GameManager.score += 3; // Punto 9: Otorga 3 puntos
+                GameManager.score += 5; // Punto 9: Otorga 3 puntos
                 int max = PlayerPrefs.GetInt("max", 0);
                 if (GameManager.score > max)
                 {

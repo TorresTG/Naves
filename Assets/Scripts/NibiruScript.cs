@@ -63,7 +63,7 @@ public class NibiruScript : MonoBehaviour
             }
             else if (hits >= 3) // Destruir al 3er disparo (Punto 9)
             {
-                GameManager.score += 1;
+                GameManager.score += 3;
                 int max = PlayerPrefs.GetInt("max", 0);
                 if (GameManager.score > max)
                 {

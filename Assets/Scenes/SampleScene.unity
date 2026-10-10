@@ -385,7 +385,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: f03d73a7e8cfc4d3597141d0f65e8947, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 82bbada5f646f40759108c7dbf963061, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -405,8 +405,8 @@ Transform:
   m_GameObject: {fileID: 170419424}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 3.076992, y: 2.578125, z: 1}
+  m_LocalPosition: {x: 0.0642, y: 0.17, z: 0}
+  m_LocalScale: {x: 0.35165378, y: 0.2946408, z: 0.114284925}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -2340,7 +2340,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 4f45f83aa6c914a4b9d50476e2199831, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 9bd44ce985e8b4fdfac07eacf93dec6b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -2445,8 +2445,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.1288762, y: 0.2577524}
-  m_Size: {x: 4.6376333, y: 14.174439}
+  m_Offset: {x: -0.0526579, y: 1.5576876}
+  m_Size: {x: 4.458171, y: 16.774307}
   m_Direction: 0
 --- !u!1 &1641787630
 GameObject:
@@ -2770,67 +2770,6 @@ MonoBehaviour:
   tamanoAlto: 24
   espaciado: 32
   posicionInicial: {x: -330, y: 130}
---- !u!1001 &2080452495
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 747774468772389730, guid: 4259621aec28b45a8bbbf81dd6a112a3, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0.016816258
-      objectReference: {fileID: 0}
-    - target: {fileID: 747774468772389730, guid: 4259621aec28b45a8bbbf81dd6a112a3, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 2.39
-      objectReference: {fileID: 0}
-    - target: {fileID: 747774468772389730, guid: 4259621aec28b45a8bbbf81dd6a112a3, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 747774468772389730, guid: 4259621aec28b45a8bbbf81dd6a112a3, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 747774468772389730, guid: 4259621aec28b45a8bbbf81dd6a112a3, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 747774468772389730, guid: 4259621aec28b45a8bbbf81dd6a112a3, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 747774468772389730, guid: 4259621aec28b45a8bbbf81dd6a112a3, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 747774468772389730, guid: 4259621aec28b45a8bbbf81dd6a112a3, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 747774468772389730, guid: 4259621aec28b45a8bbbf81dd6a112a3, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 747774468772389730, guid: 4259621aec28b45a8bbbf81dd6a112a3, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1169756732578853868, guid: 4259621aec28b45a8bbbf81dd6a112a3, type: 3}
-      propertyPath: m_Name
-      value: Nibiru
-      objectReference: {fileID: 0}
-    - target: {fileID: 1169756732578853868, guid: 4259621aec28b45a8bbbf81dd6a112a3, type: 3}
-      propertyPath: m_TagString
-      value: Untagged
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 4259621aec28b45a8bbbf81dd6a112a3, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -2840,7 +2779,6 @@ SceneRoots:
   - {fileID: 1603734276}
   - {fileID: 170419426}
   - {fileID: 59394112}
-  - {fileID: 2080452495}
   - {fileID: 535698304}
   - {fileID: 549934714}
   - {fileID: 890150726}

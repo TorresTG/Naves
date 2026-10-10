@@ -18,12 +18,12 @@ public class Enemy2Script : MonoBehaviour
         // Spawn bidireccional: arriba baja, abajo sube
         if (transform.position.y > 0)
         {
-            velocity.y = -1.3f; // Desplazamiento hacia abajo
+            velocity.y = -0.4f; // Desplazamiento hacia abajo
             transform.rotation = Quaternion.Euler(0, 0, 180f); // Orientar nave hacia abajo
         }
         else
         {
-            velocity.y = 1.3f; // Desplazamiento hacia arriba
+            velocity.y = 0.4f; // Desplazamiento hacia arriba
             transform.rotation = Quaternion.identity; // Orientar nave hacia arriba
         }
 
@@ -39,7 +39,7 @@ public class Enemy2Script : MonoBehaviour
         if (Time.time > next_spawn_eball)
         {
             DispararBalasDiagonales();
-            next_spawn_eball += Random.Range(2.5f, 4.5f);
+            next_spawn_eball += Random.Range(2.0f, 4.0f);
         }
 
         // Movimiento lateral en zigzag
@@ -102,7 +102,7 @@ public class Enemy2Script : MonoBehaviour
 
             if (hits >= 5) // 5 disparos para destruirse
             {
-                GameManager.score += 3;
+                GameManager.score += 5;
                 int max = PlayerPrefs.GetInt("max", 0);
                 if (GameManager.score > max)
                 {

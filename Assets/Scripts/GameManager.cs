@@ -23,7 +23,7 @@ public class GameManager : MonoBehaviour
     {
         next_time_spawn = Time.time + 2f;
         next_time_spawn_enemy = Time.time + 4f;
-        next_time_spanw_powerup = Time.time + 10f;
+        next_time_spanw_powerup = Time.time + 20f;
         
         score = 0;
         isGameOver = false;
@@ -55,15 +55,15 @@ public class GameManager : MonoBehaviour
         if (Time.time > next_time_spanw_powerup)
         {
             Instantiate(powerup, new Vector2(Random.Range(-6f, 6f), Random.Range(-3.5f, 3.5f)), Quaternion.identity);
-            next_time_spanw_powerup += Random.Range(12f, 18f); // Balanceado
+            next_time_spanw_powerup += Random.Range(20f, 35f); // Balanceado
         }
 
         // Spawn Asteroid (Punto 6: Arriba y Abajo)
         if (Time.time > next_time_spawn)
         {
             float spawnY = Random.value > 0.5f ? 5.5f : -5.5f;
-            Instantiate(asteroid, new Vector2(Random.Range(-7f, 7f), spawnY), Quaternion.identity);
-            next_time_spawn = Time.time + Random.Range(1.5f, 3f);
+            Instantiate(asteroid, new Vector2(Random.Range(-9f, 9f), spawnY), Quaternion.identity);
+            next_time_spawn = Time.time + Random.Range(1.6f, 2.6f);
         }
 
         // Spawn Enemy (Naves enemigas 1 y 2: Arriba y Abajo)
@@ -73,9 +73,9 @@ public class GameManager : MonoBehaviour
             GameObject enemyToSpawn = (enemy2 != null && Random.value > 0.5f) ? enemy2 : enemy;
             if (enemyToSpawn != null)
             {
-                Instantiate(enemyToSpawn, new Vector2(Random.Range(-7f, 7f), spawnY), Quaternion.identity);
+                Instantiate(enemyToSpawn, new Vector2(Random.Range(-9f, 9f), spawnY), Quaternion.identity);
             }
-            next_time_spawn_enemy = Time.time + Random.Range(3.5f, 5.5f);
+            next_time_spawn_enemy = Time.time + Random.Range(0.5f, 3.5f);
         }
     }
 
