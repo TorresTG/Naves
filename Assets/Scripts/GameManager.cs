@@ -67,7 +67,7 @@ public class GameManager : MonoBehaviour
             {
                 Instantiate(powerupAElegir, new Vector2(Random.Range(-6f, 6f), Random.Range(-3.5f, 3.5f)), Quaternion.identity);
             }
-            next_time_spanw_powerup += Random.Range(18f, 30f); // Balanceado
+            next_time_spanw_powerup = Time.time + Random.Range(18f, 30f); // Regular spawn rate
         }
 
         // Spawn Asteroid (Punto 6: Arriba y Abajo)

@@ -49,6 +49,8 @@ public class PlayerScript : MonoBehaviour
         tipo_disparo = 1;
         vidas = 5;
         _invulnerable = false;
+        tieneDisparoMultiple = false;
+        tieneDisparoAlternativo = false;
 
 #if UNITY_EDITOR
         if (piercingBullet == null)
@@ -76,7 +78,17 @@ public class PlayerScript : MonoBehaviour
         float moveY = Input.GetAxisRaw("Vertical");
         _moveInput = new Vector2(moveX, moveY).normalized;
 
-        // Cambiar tipo de disparo con la tecla R
+        // Asegurar que solo pueda tener seleccionado un disparo desbloqueado
+        if (tipo_disparo == 2 && !tieneDisparoMultiple)
+        {
+            tipo_disparo = 1;
+        }
+        else if (tipo_disparo == 3 && !tieneDisparoAlternativo)
+        {
+            tipo_disparo = 1;
+        }
+
+        // Cambiar tipo de disparo con la tecla R (únicamente entre los desbloqueados)
         if (Input.GetKeyDown(KeyCode.R))
         {
             CambiarTipoDisparo();
@@ -87,23 +99,23 @@ public class PlayerScript : MonoBehaviour
         {
             if (soundScript != null) soundScript.PlayAudioDisparo();
 
-            if (tipo_disparo == 1)
-            {
-                // Disparo normal (1 bala recta)
-                DispararBala(bullet, Vector3.zero, 0f);
-            }
-            else if (tipo_disparo == 2)
+            if (tipo_disparo == 2 && tieneDisparoMultiple)
             {
                 // Disparo múltiple (3 balas en abanico al frente)
                 DispararBala(bullet, Vector3.zero, 0f);
                 DispararBala(bullet, transform.right * 0.25f, -12f);
                 DispararBala(bullet, -transform.right * 0.25f, 12f);
             }
-            else if (tipo_disparo == 3)
+            else if (tipo_disparo == 3 && tieneDisparoAlternativo)
             {
                 // Disparo alternativo (bala perforante que atraviesa hasta 4 objetivos distintos)
                 GameObject balaAUsar = piercingBullet != null ? piercingBullet : bullet;
                 DispararBala(balaAUsar, Vector3.zero, 0f);
+            }
+            else
+            {
+                // Disparo normal (1 bala recta) - Default
+                DispararBala(bullet, Vector3.zero, 0f);
             }
         }
     }
@@ -129,14 +141,36 @@ public class PlayerScript : MonoBehaviour
 
     public void CambiarTipoDisparo()
     {
-        // Alternar cíclicamente: 1 (SNG) -> 2 (MUL) -> 3 (ALT) -> 1 (SNG)
+        // Alternar cíclicamente únicamente entre los disparos disponibles/desbloqueados:
+        // SNG (1) siempre está disponible.
+        // MUL (2) solo si tieneDisparoMultiple está desbloqueado.
+        // ALT (3) solo si tieneDisparoAlternativo está desbloqueado.
         if (tipo_disparo == 1)
         {
-            tipo_disparo = 2;
+            if (tieneDisparoMultiple)
+            {
+                tipo_disparo = 2;
+            }
+            else if (tieneDisparoAlternativo)
+            {
+                tipo_disparo = 3;
+            }
+            // Si ninguno especial está desbloqueado, se mantiene en 1 (SNG)
         }
         else if (tipo_disparo == 2)
         {
-            tipo_disparo = 3;
+            if (tieneDisparoAlternativo)
+            {
+                tipo_disparo = 3;
+            }
+            else
+            {
+                tipo_disparo = 1;
+            }
+        }
+        else if (tipo_disparo == 3)
+        {
+            tipo_disparo = 1; // Siempre vuelve al default SNG
         }
         else
         {
@@ -222,7 +256,22 @@ public class PlayerScript : MonoBehaviour
         if (_invulnerable || vidas <= 0) return;
 
         vidas--;
-        tipo_disparo = 1; // Pierde el disparo triple y vuelve al normal
+
+        // Con el poder equipado la nave recibe daño:
+        // se perderá el powerup que esté equipado pero se mantendrá el otro disparo que no se esté usando.
+        // El disparo SNG es el default y no se puede quitar.
+        if (tipo_disparo == 2)
+        {
+            tieneDisparoMultiple = false; // Se pierde el poder equipado
+            tipo_disparo = 1;             // Vuelve al disparo normal por defecto (SNG)
+        }
+        else if (tipo_disparo == 3)
+        {
+            tieneDisparoAlternativo = false; // Se pierde el poder equipado
+            tipo_disparo = 1;                // Vuelve al disparo normal por defecto (SNG)
+        }
+        // Si tipo_disparo == 1 (SNG), es el disparo default y no se quita;
+        // cualquier otro poder no usado se mantiene en reserva.
 
         if (origenDanio != null && origenDanio != gameObject)
         {
