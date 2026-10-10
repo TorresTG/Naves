@@ -110,7 +110,7 @@ public class GameManager : MonoBehaviour
         if (canvasGameOver != null)
         {
             canvasGameOver.SetActive(true);
-            if (textGameOver != null) textGameOver.text = "¡VICTORIA!\nEVALUACIÓN SUPERADA\n(200 PTS)";
+            if (textGameOver != null) textGameOver.text = "¡VICTORIA!";
         }
     }
 
