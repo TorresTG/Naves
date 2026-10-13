@@ -59,12 +59,7 @@ public class GameManager : MonoBehaviour
     {
         if (isGameOver) return;
 
-        // Victoria al llegar a 200 puntos (Punto 9)
-        if (score >= 200)
-        {
-            MostrarVictoria();
-            return;
-        }
+       
 
         // Spawn PowerUp (Aleatorio entre PowerUp común y PowerUp alternativo)
         if (Time.time > next_time_spanw_powerup)
